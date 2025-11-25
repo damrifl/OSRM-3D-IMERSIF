@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kab. Bekasi 3D Routing & Optimization</title>
+    
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.6.0/mapbox-gl.js"></script>
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.6.0/mapbox-gl.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="sidebar">
+        <div class="header">
+            <h2>Kab. Bekasi 3D Router</h2>
+            <p class="subtitle">OD Matrix & Trip Optimization</p>
+        </div>
+        
+        <div class="control-group">
+            <label for="profile"><b>Mode Transportasi:</b></label>
+            <select id="profile" class="dropdown">
+                <option value="driving">🚗 Mobil (Driving)</option>
+                <option value="cycling">🚲 Sepeda (Cycling)</option>
+                <option value="walking">🚶 Jalan Kaki (Walking)</option>
+            </select>
+        </div>
+
+        <div class="info-box">
+            <p>☝️ <b>Klik peta</b> untuk menambah titik lokasi (Waypoint).</p>
+            <p id="point-count">Jumlah Titik: 0</p>
+        </div>
+
+        <div class="button-group">
+            <button onclick="calculateMatrix()" class="btn btn-primary">📊 Hitung Matrix</button>
+            <button onclick="optimizeTrip()" class="btn btn-trip">⚡ Optimalisasi Rute</button>
+            <button onclick="resetMap()" class="btn btn-danger">🗑️ Reset</button>
+        </div>
+
+        <div id="output-panel">
+            <h4>Hasil Analisis</h4>
+            <div id="output-content" class="output-content">
+                <p class="empty-state">Pilih lokasi pada peta untuk memulai.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="map"></div>
+
+    <script src="od.js"></script>
+</body>
+</html>
